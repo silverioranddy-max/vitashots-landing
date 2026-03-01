@@ -12,10 +12,10 @@
 // ─────────────────────────────────────────────
 // WHATSAPP CONFIG
 // ─────────────────────────────────────────────
-export const WHATSAPP_NUMBER = "18498605690";  // E.164 sin "+" solo dígitos
+export const WHATSAPP_NUMBER = "18498605699";  // E.164 sin "+" solo dígitos
 
 export const WHATSAPP_MESSAGE =
-    "Hola, quiero ordenar Vitashots para entrega del lunes. ¿Qué combos tienen disponibles esta semana?";
+    "Hola, quiero armar mi pack Vitashots (8 o 12) para entrega del lunes. ¿Me compartes los sabores disponibles?";
 
 /**
  * Convierte número E.164 (con o sin +) al formato wa.me
@@ -63,7 +63,7 @@ export const PRODUCTS = [
         id: "vitaboost",
         name: "VitaBoost",
         vibe: "Cítrico y especiado",
-        ingredients: ["Mandarina", "Limón", "Jengibre", "Cúrcuma", "Miel", "Pimienta negra"],
+        ingredients: ["Mandarina", "Limón", "Jengibre", "Pepino", "Cúrcuma", "Miel", "Pimienta negra"],
         color: { bg: "#FFF4E5", accent: "#B8895B" },
     },
     {
@@ -87,52 +87,25 @@ export const PRODUCTS = [
         ingredients: ["Berries mixtas", "Fresa", "Limón"],
         color: { bg: "#F5E6F7", accent: "#8B3EB3" },
     },
-    {
-        id: "vitaglow",
-        name: "VitaGlow",
-        vibe: "Flor de jamaica con toque cítrico",
-        ingredients: ["Flor de jamaica", "Jengibre", "Mandarina", "Limón", "Miel"],
-        color: { bg: "#FCEAE8", accent: "#D4557A" },
-    },
 ];
 
 // ─────────────────────────────────────────────
 // COMBOS Y PRECIOS (data-driven)
 // ─────────────────────────────────────────────
-export const COMBOS = [
+export const COMBOS = [ 
     {
-        id: "despierta",
-        name: "Despierta",
+        id: "Pack 8 Shots",
+        name: "Pack 8 Shots",
         price: "RD$1,400",
-        description: "La combinación perfecta para arrancar la semana con energía.",
+        description: "Tú eliges los sabores. Lo armamos contigo por WhatsApp.”",
         featured: false,
     },
     {
-        id: "reset",
-        name: "Reset",
-        price: "RD$1,400",
-        description: "Para cuando la semana te pide un reinicio completo.",
-        featured: true,
-    },
-    {
-        id: "glow",
-        name: "Glow",
-        price: "RD$1,400",
-        description: "Shots para cuando quieres sentirte y verte en tu mejor momento.",
-        featured: false,
-    },
-    {
-        id: "vitastart",
-        name: "VitaStart",
-        price: "RD$950",
-        description: "Tu primera semana con Vitashots. El punto de partida ideal.",
-        featured: false,
-    },
-    {
-        id: "a-tu-medida",
-        name: "A tu Medida",
-        price: "RD$950",
-        description: "Tú eliges los shots. Arma tu pack personalizado.",
+        id: "Pack 12 Shots",
+        name: "Pack 12 Shots",
+        price: "RD$2,200",
+        description: "Tú eliges los sabores. Lo armamos contigo por WhatsApp.”",
         featured: false,
     },
 ];
+
