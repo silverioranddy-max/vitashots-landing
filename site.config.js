@@ -90,6 +90,27 @@ export const PRODUCTS = [
 ];
 
 // ─────────────────────────────────────────────
+// CRYPTO PAYMENTS (Nano & Banano — sin comisiones)
+// Actualiza las direcciones en app.js → SITE_CONFIG
+// ─────────────────────────────────────────────
+export const CRYPTO = {
+    nano: {
+        address: "",   // Ejemplo: "nano_1abc..."  (65 caracteres, empieza con nano_)
+        ticker: "XNO",
+        label: "Nano",
+        color: "#4A90D9",
+        uriScheme: "nano",
+    },
+    banano: {
+        address: "",   // Ejemplo: "ban_1abc..."  (64 caracteres, empieza con ban_)
+        ticker: "BAN",
+        label: "Banano",
+        color: "#FBDD11",
+        uriScheme: "banano",
+    },
+};
+
+// ─────────────────────────────────────────────
 // COMBOS Y PRECIOS (data-driven)
 // ─────────────────────────────────────────────
 export const COMBOS = [ 

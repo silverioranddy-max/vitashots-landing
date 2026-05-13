@@ -13,6 +13,10 @@ const SITE_CONFIG = {
   // Tracking IDs — leave empty until ready
   metaPixelId: "",   // e.g. "123456789012345"
   ga4Id: "",         // e.g. "G-XXXXXXXXXX"
+
+  // Crypto addresses — leave empty to hide section, fill to activate
+  nanoAddress:   "",  // e.g. "nano_1abc..." (65 chars, starts with nano_)
+  bananoAddress: "",  // e.g. "ban_1abc..."  (64 chars, starts with ban_)
 };
 
 // ─── HELPER: Build wa.me URL ──────────────────────────────────────────────
@@ -57,10 +61,87 @@ document.querySelectorAll('a[href^="#"]').forEach(function (link) {
   });
 });
 
+// ─── CRYPTO: build QR + address display ──────────────────────────────────
+(function () {
+  var section = document.getElementById("crypto");
+  if (!section) return;
+
+  var nano  = SITE_CONFIG.nanoAddress.trim();
+  var ban   = SITE_CONFIG.bananoAddress.trim();
+
+  // Hide entire section when neither address is configured
+  if (!nano && !ban) {
+    section.style.display = "none";
+    return;
+  }
+
+  function activateCard(cardId, address, uriScheme) {
+    var card = document.getElementById(cardId);
+    if (!card) return;
+
+    if (!address) {
+      card.style.display = "none";
+      return;
+    }
+
+    var qrData = encodeURIComponent(uriScheme + ":" + address);
+    var qrUrl  = "https://api.qrserver.com/v1/create-qr-code/?size=160x160&format=png&qzone=1&data=" + qrData;
+
+    var img = card.querySelector(".crypto-qr-img");
+    if (img) img.src = qrUrl;
+
+    var addrEl = card.querySelector(".crypto-address");
+    if (addrEl) addrEl.textContent = address;
+  }
+
+  activateCard("crypto-nano",   nano, "nano");
+  activateCard("crypto-banano", ban,  "banano");
+})();
+
+// ─── CRYPTO: copy-to-clipboard ────────────────────────────────────────────
+(function () {
+  function showCopied(btn, origHTML) {
+    btn.textContent = "Copiado!";
+    btn.classList.add("copied");
+    setTimeout(function () {
+      btn.innerHTML = origHTML;
+      btn.classList.remove("copied");
+    }, 2000);
+  }
+
+  function fallbackCopy(text, btn, origHTML) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.cssText = "position:fixed;opacity:0;pointer-events:none;";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); showCopied(btn, origHTML); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  document.querySelectorAll(".btn-copy").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var addrEl = btn.closest(".crypto-address-block").querySelector(".crypto-address");
+      if (!addrEl) return;
+      var text = addrEl.textContent.trim();
+      var origHTML = btn.innerHTML;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () {
+          showCopied(btn, origHTML);
+        }).catch(function () {
+          fallbackCopy(text, btn, origHTML);
+        });
+      } else {
+        fallbackCopy(text, btn, origHTML);
+      }
+    });
+  });
+})();
+
 // ─── SCROLL-TRIGGERED FADE-UP ANIMATIONS ─────────────────────────────────
 (function () {
   const targets = document.querySelectorAll(
-    ".step-card, .shot-card, .combo-card, .faq-item, .hero-content, .hero-visual, .cta-band-text, .section-header"
+    ".step-card, .shot-card, .combo-card, .crypto-card, .faq-item, .hero-content, .hero-visual, .cta-band-text, .section-header"
   );
 
   // Mark all as fade-up
